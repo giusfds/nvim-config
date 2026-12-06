@@ -7,7 +7,7 @@ git clone https://github.com/giusfds/nvim-config.git ~/.config/nvim
 nvim   # na primeira vez instala os plugins sozinho
 ```
 
-Precisa de Neovim 0.11+, git e uma Nerd Font no terminal. Atualizar: `git pull` em `~/.config/nvim`.
+Precisa de Neovim 0.11+, git, uma Nerd Font no terminal e o `tree-sitter` (para as cores de sintaxe): `brew install tree-sitter-cli`. Atualizar: `git pull` em `~/.config/nvim`.
 
 ## Atalhos
 
