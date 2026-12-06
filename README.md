@@ -18,6 +18,7 @@ Espaço e espere = menu com todos os atalhos (which-key).
 |---|---|
 | Cmd+S | Ctrl+S |
 | Cmd+B (explorer) | Ctrl+B (`a` cria, `d` apaga, `r` renomeia) |
+| ir para os arquivos / voltar | Option+← / Option+→ |
 | Cmd+P | Ctrl+P |
 | Cmd+Shift+F | Espaço f |
 | Cmd+Shift+P | Espaço p |

@@ -45,6 +45,13 @@ local tb = function() return require("telescope.builtin") end
 -- Atalhos estilo VS Code (Ctrl no lugar de Cmd, que o herdr usa)
 map({ "n", "i", "v" }, "<C-s>", "<Esc><cmd>w<cr>", { desc = "Salvar" })
 map("n", "<C-b>", "<cmd>NvimTreeToggle<cr>", { desc = "Explorer" })
+-- Option+←/→: o herdr manda Esc b / Esc f (Alt+B/F), então mapeia os dois jeitos
+for _, k in ipairs({ "<M-b>", "<M-Left>" }) do
+  map({ "n", "i", "v" }, k, "<Esc><cmd>NvimTreeFocus<cr>", { desc = "Ir para a lista de arquivos" })
+end
+for _, k in ipairs({ "<M-f>", "<M-Right>" }) do
+  map("n", k, "<cmd>wincmd p<cr>", { desc = "Voltar ao arquivo" })
+end
 map("n", "<C-p>", function() tb().find_files() end, { desc = "Abrir arquivo" })
 map("n", "<C-f>", function() tb().current_buffer_fuzzy_find() end, { desc = "Buscar no arquivo" })
 map("n", "<leader>f", function() tb().live_grep() end, { desc = "Buscar no projeto" })
