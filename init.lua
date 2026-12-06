@@ -26,8 +26,13 @@ require("lazy").setup({
   { "folke/which-key.nvim", opts = {} },
   { "windwp/nvim-autopairs", opts = {} },
   { "akinsho/toggleterm.nvim", opts = { direction = "horizontal", size = 14 } },
-  { "nvim-treesitter/nvim-treesitter", build = ":TSUpdate", main = "nvim-treesitter.configs",
-    opts = { auto_install = true, highlight = { enable = true } } },
+  -- branch main (nova): sem nvim-treesitter.configs; precisa do `tree-sitter` (brew install tree-sitter-cli)
+  { "nvim-treesitter/nvim-treesitter", branch = "main", lazy = false, build = ":TSUpdate",
+    config = function()
+      require("nvim-treesitter").install({ "lua", "vim", "vimdoc", "bash", "json", "yaml", "markdown",
+        "javascript", "typescript", "tsx", "html", "css", "python" })
+      vim.api.nvim_create_autocmd("FileType", { callback = function(a) pcall(vim.treesitter.start, a.buf) end })
+    end },
   -- LSP: autocomplete, ir para definicao, erros. :Mason instala mais linguagens.
   { "mason-org/mason.nvim", opts = {} },
   { "mason-org/mason-lspconfig.nvim", dependencies = { "neovim/nvim-lspconfig" },
@@ -45,7 +50,7 @@ map("n", "<C-f>", function() tb().current_buffer_fuzzy_find() end, { desc = "Bus
 map("n", "<leader>f", function() tb().live_grep() end, { desc = "Buscar no projeto" })
 map("n", "<leader>p", function() tb().commands() end, { desc = "Paleta de comandos" })
 map({ "n", "t" }, "<C-j>", "<cmd>ToggleTerm<cr>", { desc = "Terminal" })
-map("n", "<C-w>", "<cmd>bdelete<cr>", { desc = "Fechar aba" })
+map("n", "<M-w>", "<cmd>bdelete<cr>", { desc = "Fechar aba (Option+W)" })
 map("n", "<Tab>", "<cmd>BufferLineCycleNext<cr>", { desc = "Proxima aba" })
 map("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<cr>", { desc = "Aba anterior" })
 map({ "n", "v" }, "<C-z>", "<cmd>undo<cr>"); map("i", "<C-z>", "<C-o>u")

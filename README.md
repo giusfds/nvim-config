@@ -22,7 +22,7 @@ Espaço e espere = menu com todos os atalhos (which-key).
 | Cmd+Shift+F | Espaço f |
 | Cmd+Shift+P | Espaço p |
 | Ctrl+` terminal | Ctrl+J |
-| Cmd+W | Ctrl+W |
+| Cmd+W | Option+W (Cmd+W fecha a guia do herdr) |
 | trocar aba | Tab / Shift+Tab |
 | Cmd+/ | Ctrl+/ |
 | F12 / F2 | F12 definição / F2 renomear |
